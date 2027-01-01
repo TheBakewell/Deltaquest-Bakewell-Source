@@ -1,0 +1,79 @@
+package net.minecraft.src;
+
+import net.minecraft.src.Entity;
+import net.minecraft.src.MathHelper;
+import net.minecraft.src.NBTTagCompound;
+import net.minecraft.src.World;
+
+public class EntityTNTPrimed extends Entity {
+
+   public int fuse;
+
+
+   public EntityTNTPrimed(World var1) {
+      super(var1);
+      this.fuse = 0;
+      this.preventEntitySpawning = true;
+      this.setSize(0.98F, 0.98F);
+      this.yOffset = this.height / 2.0F;
+   }
+
+   public EntityTNTPrimed(World var1, float var2, float var3, float var4) {
+      this(var1);
+      this.setPosition((double)var2, (double)var3, (double)var4);
+      float var5 = (float)(Math.random() * 3.1415927410125732D * 2.0D);
+      this.motionX = (double)(-MathHelper.sin(var5 * 3.1415927F / 180.0F) * 0.02F);
+      this.motionY = 0.20000000298023224D;
+      this.motionZ = (double)(-MathHelper.cos(var5 * 3.1415927F / 180.0F) * 0.02F);
+      this.canTriggerWalking = false;
+      this.fuse = 80;
+      this.prevPosX = (double)var2;
+      this.prevPosY = (double)var3;
+      this.prevPosZ = (double)var4;
+   }
+
+   public boolean canBeCollidedWith() {
+      return !this.isDead;
+   }
+
+   public void onUpdate() {
+      this.prevPosX = this.posX;
+      this.prevPosY = this.posY;
+      this.prevPosZ = this.posZ;
+      this.motionY -= 0.03999999910593033D;
+      this.moveEntity(this.motionX, this.motionY, this.motionZ);
+      this.motionX *= 0.9800000190734863D;
+      this.motionY *= 0.9800000190734863D;
+      this.motionZ *= 0.9800000190734863D;
+      if(this.onGround) {
+         this.motionX *= 0.699999988079071D;
+         this.motionZ *= 0.699999988079071D;
+         this.motionY *= -0.5D;
+      }
+
+      if(this.fuse-- <= 0) {
+         this.setEntityDead();
+         this.i();
+      } else {
+         this.worldObj.spawnParticle("smoke", this.posX, this.posY + 0.5D, this.posZ, 0.0D, 0.0D, 0.0D);
+      }
+
+   }
+
+   private void i() {
+      float var1 = 4.0F;
+      this.worldObj.createExplosion((Entity)null, this.posX, this.posY, this.posZ, var1);
+   }
+
+   protected void writeEntityToNBT(NBTTagCompound var1) {
+      var1.setByte("Fuse", (byte)this.fuse);
+   }
+
+   protected void readEntityFromNBT(NBTTagCompound var1) {
+      this.fuse = var1.getByte("Fuse");
+   }
+
+   public float getShadowSize() {
+      return 0.0F;
+   }
+}

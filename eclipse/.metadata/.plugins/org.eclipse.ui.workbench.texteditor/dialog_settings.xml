@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<section name="Workbench">
+	<item key="hasShownOverlayPopupBefore" value="true"/>
+	<section name="java.lang.Class">
+		<item key="replaceBarOpen" value="false"/>
+		<list key="findhistory">
+			<item value="/*"/>
+			<item value="//"/>
+			<item value="///"/>
+			<item value="hide"/>
+			<item value="notch"/>
+			<item value="guilanserver"/>
+			<item value="new thread"/>
+			<item value="net.minecraft"/>
+			<item value="getRand"/>
+			<item value="isexitwall"/>
+			<item value="private static class room"/>
+			<item value="room"/>
+			<item value="getlayout"/>
+			<item value="canplacelight"/>
+			<item value="eval"/>
+		</list>
+	</section>
+</section>

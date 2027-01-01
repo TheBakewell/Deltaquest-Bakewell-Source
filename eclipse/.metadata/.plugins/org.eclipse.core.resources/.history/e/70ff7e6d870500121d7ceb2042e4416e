@@ -1,0 +1,109 @@
+package net.minecraft.src;
+
+import java.io.BufferedReader;
+import java.io.InputStream;
+import java.io.InputStreamReader;
+import java.util.Arrays;
+
+import net.minecraft.src.GameSettings;
+import net.minecraft.src.GuiButton;
+import net.minecraft.src.GuiControls;
+import net.minecraft.src.GuiScreen;
+import net.minecraft.src.GuiSlider;
+import net.minecraft.src.GuiSmallButton;
+
+public class GuiInstructions extends GuiScreen {
+
+   private GuiScreen parentScreen;
+   
+   protected String screenTitle = "";
+
+   public GuiInstructions(GuiScreen var1) {
+      this.parentScreen = var1;
+   }
+
+   public void initGui() {
+	  this.controlList.clear();
+      this.controlList.add(new GuiButton(100, this.width / 2, this.height / 6 + 120 + 12, 100, ">>"));
+      this.controlList.add(new GuiButton(150, this.width / 2 - 100, this.height / 6 + 120 + 12, 100, "<<"));
+      this.controlList.add(new GuiButton(200, this.width / 2 - 100, this.height / 6 + 168, 200, "Cancel"));
+   }
+   
+   
+   private int pagecurrent = 1;
+
+   protected void actionPerformed(GuiButton var1) {
+         
+         if(var1.id == 100) {
+             pagecurrent = pagecurrent + 1;
+             if(pagecurrent > 7) {
+            	 pagecurrent = 7;
+             }
+         }
+         
+         if(var1.id == 150) {
+             pagecurrent = pagecurrent - 1;
+             if(pagecurrent < 1) {
+            	 pagecurrent = 1;
+             }
+         }
+         
+
+         if(var1.id == 200) {
+            this.mc.displayGuiScreen(this.parentScreen);
+         }
+
+   }
+
+   public void drawScreen(int var1, int var2, float var3) {
+      this.drawDefaultBackground();
+      this.drawCenteredString(this.fontRenderer, this.screenTitle, this.width / 2, 20, 16777215);
+      super.drawScreen(var1, var2, var3);
+      this.drawString(this.fontRenderer, "Page "+pagecurrent+"/7", this.width / 2 - 22, 30, 16777215);
+      if(pagecurrent == 1) {
+    	  this.drawCenteredString(this.fontRenderer, "Introduction", this.width / 2, 20, 16777215);
+    	  this.drawCenteredString(this.fontRenderer, "Welcome to Deltaquest!", this.width / 2, 50, 16777215);
+    	  this.drawCenteredString(this.fontRenderer, "Deltaquest is an official branch of", this.width / 2, 60, 16777215);
+    	  this.drawCenteredString(this.fontRenderer, "Minecraft, a game owned by a sister company", this.width / 2, 70, 16777215);
+    	  this.drawCenteredString(this.fontRenderer, "of Grejang - Mojang.", this.width / 2, 80, 16777215);
+    	  this.drawCenteredString(this.fontRenderer, "In this game, you can explore an alien-like world", this.width / 2, 90, 16777215);
+    	  this.drawCenteredString(this.fontRenderer, "distant from our own reality, you can make tools", this.width / 2, 100, 16777215);
+    	  this.drawCenteredString(this.fontRenderer, "an explore your creative side unlike in any other game.", this.width / 2, 110, 16777215);
+    	  this.drawCenteredString(this.fontRenderer, "But beware, there is a reason you dont see much", this.width / 2, 120, 16777215);
+    	  this.drawCenteredString(this.fontRenderer, "People out here.", this.width / 2, 130, 16777215);
+    	  this.drawCenteredString(this.fontRenderer, "THIS IS NOT THE OFFICIAL DELTAQUEST", this.width / 2, 140, 10158080);
+    	  this.drawCenteredString(this.fontRenderer, "THIS IS A FAN VERSION OF DELTAQUEST BY 'Bakewell13'", this.width / 2, 150, 10158080);
+    	  this.drawCenteredString(this.fontRenderer, "Credits to Mark101 for Deltaquest and TBOTV", this.width / 2, 160, 10158080);
+      } else if (pagecurrent == 2) {
+    	  int[] t1 = {66, 110, 111, 115, 104, 101, 116, 125};
+    	  int[] t2 = {81, 111, 100, 126, 112, 42, 107, 128, 107, 50, 120, 121, 118, 99, 122, 52, 109, 123, 101, 60, 122, 124, 119, 63, 127, 119, 114, 70, 4, 90, 75, 66, 7, 72, 89, 77, 73, 96, 71, 98, 13, 66, 75, 19, 73, 90, 91, 73, 24, 95, 88, 93, 26};
+    	  int[] t3 = {10150, 10352, 10358, 10361, 10362, 10342, 10337, 10302, 10282, 10340, 10365, 10367, 10365, 10370, 10299, 10273, 10273, 10345, 10345, 10345, 10301, 10350, 10364, 10342, 10343, 10349, 10364, 10369, 10296, 10371, 10354, 10356, 10290, 10339, 10361, 10314, 10311, 10344, 10311, 10321, 10306, 10336, 10318, 10313, 10315};
+    	  int[] t4 = {52184789, 52184828, 52184802, 52184826, 52184830, 52184804, 52184820, 52184740, 52184764, 52184798, 52184783, 52184821, 52184826, 52184822, 52184832, 52184782, 52184769, 52184784, 52184778, 52184783};
+    	  int[] t5 = {49179, 49215, 49208, 49215, 49213, 49193, 49214, 49213, 49197, 49257, 49216, 49188, 49157, 49163, 49157, 49170, 49156, 49165, 49159, 49244, 49241};
+    	  int[] t6 = {88, 111, 99, 107, 103, 109, 118, 101, 53, 107, 124, 117, 100, 58, 112, 113, 116, 106, 63, 110, 127, 109, 2, 67, 82, 79, 5, 74, 74, 71, 77, 10, 74, 85, 16, 100, 3, 17, 117, 84, 89, 87, 69, 83, 94, 91, 10, 12, 30};
+    	  int[] t7 = {15242164, 15242218, 15242232, 15242233, 15242199, 15242113, 15242195, 15242180, 15242182, 15242180, 15242118, 15242193, 15242187, 15242205, 15242126, 15242186, 15242185, 15242187, 15242190, 15242191, 15242128, 15242179, 15242207, 15242134, 15242184, 15242192, 15242202, 15242185, 15242199, 15242208, 15242138, 15242201, 15242207, 15242198, 15242196, 15242192, 15242165, 15242211, 15242148, 15242163, 15242149, 15242157, 15242157, 15242218, 15242176, 15242145, 15242148, 15242170, 15242223, 15242148, 15242145, 15242156, 15242226, 15242163, 15242149, 15242227, 15242145, 15242175, 15242166, 15242178, 15242154, 15242234, 15242167, 15242159, 15242166, 15242228};
+    	  this.drawCenteredString(this.fontRenderer, "Contacts", this.width / 2, 20, 16777215);
+    	  this.drawCenteredString(this.fontRenderer, "These are where you can find the creator of this mod!", this.width / 2, 50, 16777215);
+    	  this.drawCenteredString(this.fontRenderer, "Youtube: https://www.youtube.com/@TheBakewell", this.width / 2, 70, 16777215);
+    	  this.drawCenteredString(this.fontRenderer, "Discord: @Themcnaldo", this.width / 2, 90, 16777215);
+    	  this.drawCenteredString(this.fontRenderer, "(This page was added so people cannot claim this mod as their own)", this.width / 2, 160, 10158080);
+   	  } else if (pagecurrent == 3) {
+    	  this.drawCenteredString(this.fontRenderer, "Coloured Lighting", this.width / 2, 20, 16777215);
+    	  this.drawCenteredString(this.fontRenderer, "Details of Coloured Lighting!", this.width / 2, 50, 16777215);
+    	  this.drawCenteredString(this.fontRenderer, "Warning: Many chunk updates with coloured lighting active is very laggy.", this.width / 2, 70, 10158080);
+    	  this.drawCenteredString(this.fontRenderer, "Coloured Lighting can be accessed from in Advanced Options Menu.", this.width / 2, 90, 16777215);
+    	  this.drawCenteredString(this.fontRenderer, "If currently in a world when activated, update the chunks or leave and rejoin.", this.width / 2, 100, 16777215);
+    	  this.drawCenteredString(this.fontRenderer, "The Coloured Lighting works because of chunk updates.", this.width / 2, 110, 16777215);
+    	  this.drawCenteredString(this.fontRenderer, "This may crash your game while active depending on how powerful your computer is.", this.width / 2, 130, 10158080);
+   	  } else if (pagecurrent == 7) {
+    	  this.drawCenteredString(this.fontRenderer, "Credits", this.width / 2, 20, 16777215);
+    	  this.drawCenteredString(this.fontRenderer, "Thanks to these people for parts of the mod", this.width / 2, 50, 16777215);
+    	  this.drawString(this.fontRenderer, "Mark101: For having original idea for TBoTV", this.width / 2 - 110, 80, 0xAA0000);
+    	  this.drawString(this.fontRenderer, "Bakewell13: For making this Recreation", this.width / 2 - 110, 90, 0xFFFFFF);
+    	  this.drawString(this.fontRenderer, "Def1ne: For providing a better main menu logo", this.width / 2 - 110, 100, 0xFFFFFF);
+   	  } else {
+    	  this.drawCenteredString(this.fontRenderer, "N/A", this.width / 2, 20, 16777215);
+    	  this.drawCenteredString(this.fontRenderer, "This page is yet to be written.", this.width / 2, 100, 16777215);
+      }
+   }
+}

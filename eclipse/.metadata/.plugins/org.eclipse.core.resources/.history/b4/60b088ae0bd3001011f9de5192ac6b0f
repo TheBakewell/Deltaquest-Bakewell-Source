@@ -1,0 +1,39 @@
+package net.minecraft.src;
+
+import java.io.File;
+import net.minecraft.client.Minecraft;
+import net.minecraft.src.GuiButton;
+import net.minecraft.src.GuiScreen;
+import net.minecraft.src.GuiSelectWorld;
+import net.minecraft.src.GuiYesNo;
+import net.minecraft.src.World;
+
+public class GuiDeleteWorld extends GuiSelectWorld {
+
+   public GuiDeleteWorld(GuiScreen var1) {
+      super(var1);
+      this.screenTitle = "Delete world";
+   }
+
+   public void initButtons() {
+      this.controlList.add(new GuiButton(6, this.width / 2 - 100, this.height / 6 + 168, 200, "Cancel"));
+   }
+
+   public void selectWorld(int var1) {
+	   int worldNumber = var1 + ((worldpagecurrent - 1) * 5);
+	   String var2 = this.getSaveName(worldNumber);
+      if(var2 != null) {
+    	  this.mc.displayGuiScreen(new GuiYesNo(this, "Are you sure you want to delete this world?","'" + var2 + "' will be lost forever!", worldNumber));
+      }
+
+   }
+
+   public void deleteWorld(boolean var1, int var2) {
+      if(var1) {
+         File dir = Minecraft.getMinecraftDir();
+         World.deleteWorld(dir, "World" + var2);
+      }
+
+      this.mc.displayGuiScreen(this.parentScreen);
+   }
+}

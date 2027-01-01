@@ -1,0 +1,5 @@
+2027-01-01 11:45 -    commands.__init__ - INFO - == MCP Alpha v4.3 ==
+2027-01-01 11:45 -    commands.__init__ - DEBUG - OS : win32
+2027-01-01 11:45 -    commands.runmc - DEBUG - runmc: 'java.exe -Xincgc -Xms1024M -Xmx1024M -cp "../lib/;../lib/*;../bin/minecraft;../jars/bin/minecraft.jar;../jars/bin/jinput.jar;../jars/bin/lwjgl.jar;../jars/bin/lwjgl_util.jar" -Djava.library.path=../jars/bin/natives Start'
+2027-01-01 11:45 -    commands.runmc - ERROR - OpenJDK 64-Bit Server VM warning: Using incremental CMS is deprecated and will likely be removed in a future release
+2027-01-01 11:45 -    commands.runmc - ERROR - Error: Could not find or load main class Start

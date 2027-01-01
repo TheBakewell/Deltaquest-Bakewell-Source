@@ -1,0 +1,97 @@
+diff -r -U 3 minecraft\net\minecraft\client\Minecraft.java minecraft_patched\net\minecraft\client\Minecraft.java
+--- minecraft\net\minecraft\client\Minecraft.java	2021-10-05 18:34:26.164024700 -0400
++++ minecraft_patched\net\minecraft\client\Minecraft.java	2021-10-05 18:32:06.613596200 -0400
+@@ -458,11 +458,7 @@
+                this.sndManager.setListener(this.thePlayer, this.timer.renderPartialTicks);
+                GL11.glEnable(3553 /*GL_TEXTURE_2D*/);
+                if(this.theWorld != null) {
+-                  while(true) {
+-                     if(this.theWorld.updatingLighting()) {
+-                        continue;
+-                     }
+-                  }
++            	   while(this.theWorld.updatingLighting());
+                }
+ 
+                if(!this.skipRenderWorld) {
+diff -r -U 3 minecraft\net\minecraft\src\ChunkProviderIso.java minecraft_patched\net\minecraft\src\ChunkProviderIso.java
+--- minecraft\net\minecraft\src\ChunkProviderIso.java	2021-10-05 18:34:26.286668000 -0400
++++ minecraft_patched\net\minecraft\src\ChunkProviderIso.java	2021-10-05 18:32:23.814089200 -0400
+@@ -48,12 +48,7 @@
+    }
+ 
+    private synchronized Chunk getChunkAt(int var1, int var2) {
+-      try {
+-         return this.chunkLoader.loadChunk(this.worldObj, var1, var2);
+-      } catch (IOException var4) {
+-         var4.printStackTrace();
+-         return null;
+-      }
++	   return this.chunkLoader.loadChunk(this.worldObj, var1, var2);
+    }
+ 
+    public void populate(IChunkProvider var1, int var2, int var3) {}
+diff -r -U 3 minecraft\net\minecraft\src\ChunkProviderLoadOrGenerate.java minecraft_patched\net\minecraft\src\ChunkProviderLoadOrGenerate.java
+--- minecraft\net\minecraft\src\ChunkProviderLoadOrGenerate.java	2021-10-05 18:34:26.287666000 -0400
++++ minecraft_patched\net\minecraft\src\ChunkProviderLoadOrGenerate.java	2021-10-05 18:32:32.478855400 -0400
+@@ -121,15 +121,10 @@
+    }
+ 
+    private void saveChunk(Chunk var1) {
+-      if(this.chunkLoader != null) {
+-         try {
+-            var1.lastSaveTime = this.worldObj.worldTime;
+-            this.chunkLoader.saveChunk(this.worldObj, var1);
+-         } catch (IOException var3) {
+-            var3.printStackTrace();
+-         }
+-
+-      }
++	   if(this.chunkLoader != null) {
++		   var1.lastSaveTime = this.worldObj.worldTime;
++		   this.chunkLoader.saveChunk(this.worldObj, var1);
++	   }
+    }
+ 
+    public void populate(IChunkProvider var1, int var2, int var3) {
+diff -r -U 3 minecraft\net\minecraft\src\CodecMus.java minecraft_patched\net\minecraft\src\CodecMus.java
+--- minecraft\net\minecraft\src\CodecMus.java	2021-10-05 18:34:26.292652000 -0400
++++ minecraft_patched\net\minecraft\src\CodecMus.java	2021-10-05 18:32:53.061988700 -0400
+@@ -1,5 +1,6 @@
+ package net.minecraft.src;
+ 
++import java.io.IOException;
+ import java.io.InputStream;
+ import net.minecraft.src.MusInputStream;
+ import paulscode.sound.codecs.CodecJOrbis;
+@@ -7,6 +8,11 @@
+ public class CodecMus extends CodecJOrbis {
+ 
+    protected InputStream openInputStream() {
+-      return new MusInputStream(this, this.url, this.urlConnection.getInputStream());
++	  try {
++		  return new MusInputStream(this, this.url, this.urlConnection.getInputStream());
++	  } catch (IOException ex) {
++		  ex.printStackTrace();
++		  return null;
++	  }
+    }
+ }
+diff -r -U 3 minecraft\net\minecraft\src\NetworkManager.java minecraft_patched\net\minecraft\src\NetworkManager.java
+--- minecraft\net\minecraft\src\NetworkManager.java	2021-10-05 18:34:26.586865000 -0400
++++ minecraft_patched\net\minecraft\src\NetworkManager.java	2021-10-05 18:33:06.933009200 -0400
+@@ -170,8 +170,12 @@
+       int var1 = 100;
+ 
+       while(!this.readPackets.isEmpty() && var1-- >= 0) {
+-         Packet var2 = (Packet)this.readPackets.remove(0);
+-         var2.processPacket(this.netHandler);
++    	  Packet var2 = (Packet)this.readPackets.remove(0);
++    	  try {
++    		  var2.processPacket(this.netHandler);
++    	  } catch (IOException ex) {
++    		  ex.printStackTrace();
++    	  }
+       }
+ 
+       if(this.isTerminating && this.readPackets.isEmpty()) {
