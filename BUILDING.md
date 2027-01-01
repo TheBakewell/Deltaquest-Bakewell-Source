@@ -18,12 +18,12 @@ The ```.bat``` scripts run the bundled Python executable, instead of using a Pyt
 
 2. Compile the source code: Open the project directory and execute the ```recompile.bat``` file. This starts the modified MCP compilation process. The compilation process compiles the mod's source code and modified Minecraft classes. Wait for compilation to finish and check for any errors before proceeding.
 
-3. Reobfuscate the compiled classes: After compilation completes successfully, execute the ```reobfuscate.bat``` file. This starts the modified MCP re-obfuscation process using the bundled Python runtime. The process reobfuscates the modified Minecraft classes and remaps Minecraft references in this mods own compiled classes to match the original Minecraft Alpha 1.1.2_01 runtime naming.
+3. Reobfuscate the compiled classes: After compilation completes successfully, execute the ```reobfuscate.bat``` file. This starts the modified MCP reobfuscation process using the bundled Python runtime. The process reobfuscates the modified Minecraft classes and remaps Minecraft references in this mods own compiled classes to match the original Minecraft Alpha 1.1.2_01 runtime naming.
 
 4. Locate the re-obfuscated files: After successful re-obfuscation, the resulting class files can be found in ```reobf/``` These files contain the compiled classes with the required runtime-compatible names and references.
 
 ## Packaging Instructions
-The reobfuscated class files alone do not constitute a complete mod.
+The reobfuscated class files alone do not make it a complete mod.
 Additional resources are required, including custom textures, sounds, edited resources, and other non-code files.
 
 These resources are located in ```jars/bin/COPY INTO FINISHED JAR/```
